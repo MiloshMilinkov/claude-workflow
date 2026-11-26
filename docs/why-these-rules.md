@@ -1,0 +1,51 @@
+# Why these rules
+
+Each section of [`global/CLAUDE.md`](../global/CLAUDE.md) and the reason it's there.
+
+## Proprietary by default, hardened from the first commit
+
+**Rule:** Projects are view only unless I say otherwise. Every new repo, and every repo that's about to go public, goes through the [`hardening-new-repos`](../skills/hardening-new-repos/SKILL.md) skill.
+
+**Why:** My client sites and apps are public so people can see the work, not so they can reuse it. A license, a secrets check and branch protection are easiest to get right before the first push, and an agent skips steps nobody told it about. As a skill, the same checklist runs every time, adapted to the stack.
+
+## A CLAUDE.md in every project
+
+**Rule:** Create a `CLAUDE.md` on first contact with a project, the way `/init` does, and keep it under about 80 lines. Add any gotcha that would save the next session time. Commit it.
+
+**Why:** Without one, every session rediscovers the build commands and folder layout, and sometimes guesses wrong. A written-down gotcha (a file lock that breaks the build, a preview that serves cached CSS) only has to be solved once. Keeping the file short keeps it useful, because it's loaded into every session.
+
+## A visible trail of how the work was done
+
+**Rule:** Commit specs and plans with their feature, and end each plan with a `## Review` section. Smaller changes get a review line in the commit message instead. Public READMEs link it all from a "How it was built" section.
+
+**Why:** "I review everything the AI writes" is easy to claim. When the plan, the findings and the fix are all in the repo, anyone can check it, including me months later.
+
+## Process skills only where they pay off
+
+**Rule:** Use the superpowers process (brainstorm, plan, execute, review) for multi-step features in real apps. Skip it for showcase sites, small edits, docs, config and deploys.
+
+**Why:** The full process is worth it when there's business logic and tests to get right. On a static site or a one-line fix it costs more time and tokens than the change itself, so I opt in rather than out.
+
+## Showcase sites start from a starter
+
+**Rule:** Copy `_showcase-starter` and follow its [`STARTER.md`](../starters/showcase-starter/STARTER.md), but choose a new palette, fonts and layout for every brief.
+
+**Why:** The license, hosting config, opening-hours table and mobile nav are the same for every local business, so they're solved once. The look must not repeat, because each site has to win over a different client. Agents drift towards the same design when they're allowed to copy a sibling project.
+
+## Check the page by reading it
+
+**Rule:** Verify text, behaviour and layout numbers by reading the page first. Use screenshots only to judge visual design, scaled down, about one per viewport per round of changes.
+
+**Why:** Reading the page is precise: comparing `scrollWidth` with `clientWidth` beats squinting at an image. It also costs far fewer tokens than a screenshot.
+
+## Review before commit
+
+**Rule:** Run `simplify`, then `code-review` at low effort (medium for auth, payments, data handling and security), fix the confirmed findings and re-run the tests. Docs, config and one-line changes skip it. Static showcase sites get `code-review` only.
+
+**Why:** AI-written code is quick to produce and easy to accept without reading. A second pass that only looks for bugs catches what the first pass talked itself into. The exceptions exist because on a static site the multi-agent review costs about as much as building the whole site, and it mostly finds cleanups there.
+
+## Keep this repo in sync
+
+**Rule:** When my global instructions, my skills or the starter change, update the copies here in the same session, with personal details replaced by placeholders.
+
+**Why:** A copy that has drifted from the real setup is worse than none.
