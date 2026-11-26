@@ -1,0 +1,7 @@
+# Sourced by every global hook: core.hooksPath replaces .git/hooks,
+# so run the repo's own hook of the same name when it exists.
+# Hooks run from the work tree root, so .git is usually right here (no extra process).
+if [ -d .git ]; then _dir=.git; else _dir=$(git rev-parse --git-common-dir); fi
+_hook="$_dir/hooks/${0##*/}"
+if [ -x "$_hook" ]; then exec "$_hook" "$@"; fi
+exit 0

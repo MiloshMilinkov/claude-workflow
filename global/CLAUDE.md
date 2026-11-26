@@ -21,7 +21,29 @@ My public repos show how I build with AI, so the process has to be readable in t
 ## claude-workflow repo
 
 - `D:\Projects\claude-workflow` is the public, sanitized copy of this file, my personal skills in `~/.claude/skills/` and `_showcase-starter`'s `STARTER.md` and `CLAUDE.md`.
-- When you change any of those, update its copy in claude-workflow in the same session, following that repo's `CLAUDE.md`: personal details become placeholders. Commit it, and push only when I ask.
+- Also mirrored: the permissions and hooks in `~/.claude/settings.json`, `~/.claude/hooks/`, `~/.githooks/` and `~/.config/git/ignore`.
+- When you change any of those, run `bash scripts/sync.sh` in claude-workflow in the same session (a hook reminds you). It copies, swaps personal details for placeholders and fails on a leak. Check the diff, commit, and push only when I ask.
+
+## Work efficiently (fewest tokens for the same result)
+
+- Search before reading: Grep/Glob first, then read only the lines you need. Don't re-read files already in context. Batch independent tool calls in one message.
+- For deterministic multi-step work (syncing, bulk edits, checks across repos), write or run a script instead of making many tool calls. When a procedure repeats across sessions, propose turning it into a script or a skill (`skill-creator`), whichever costs fewer tokens to run.
+- Use subagents only to keep big search or web output out of the main context, and give them a cheaper model (`haiku` for lookups, `sonnet` for routine work) unless the task needs deep reasoning.
+- Keep replies short (`concise-communication`). Link files and quote the one line that matters instead of pasting files or long logs.
+- If the same safe, read-only command keeps asking for permission, suggest adding it to the allowlist, or run `fewer-permission-prompts`.
+- When the work switches to something unrelated, suggest a fresh session or `/clear`.
+
+## Security guardrails (enforced on this machine)
+
+- `~/.claude/settings.json` denies reading secret files (`.env`, `.dev.vars`, keys) and blocks repo deletion, visibility changes, force-push and `--no-verify`. Don't work around these; ask me.
+- A global git pre-commit hook (`~/.githooks`, set with `core.hooksPath`) runs gitleaks on every commit and then the repo's own hook. If it blocks, remove the secret; mark only a confirmed false positive with `gitleaks:allow`.
+- `~/.config/git/ignore` is a global gitignore for secrets and local-only files. Still put each project's own entries in its `.gitignore`.
+
+## CI and tests
+
+- Every repo with a build, typecheck or test script gets CI that calls the shared workflows in `MiloshMilinkov/.github` (copy a caller from its README). Add it when creating or hardening a repo.
+- A project with a backend, admin area, auth or a database must have `test` and `typecheck` scripts. If they're missing, say so and add them before building new features there.
+- Cloudflare Worker projects deploy from CI once the repo has the `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` secrets and the variable `DEPLOY_FROM_CI=true`. Until then, deploy with `npm run deploy`.
 
 ## Superpowers plugin
 

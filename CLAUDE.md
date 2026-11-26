@@ -9,26 +9,25 @@ Public, sanitized copy of how I work with Claude Code: my global instructions, m
 | Here | Source of truth |
 |---|---|
 | `global/CLAUDE.md` | `~/.claude/CLAUDE.md` |
+| `global/settings.json` | `~/.claude/settings.json` (only `permissions` and `hooks`) |
+| `global/hooks/` | `~/.claude/hooks/` |
+| `global/githooks/` | `~/.githooks/` |
+| `global/gitignore` | `~/.config/git/ignore` |
 | `skills/<name>/` | `~/.claude/skills/<name>/` (every file) |
 | `starters/showcase-starter/STARTER.md`, `CLAUDE.md` | `D:\Projects\_showcase-starter\` |
 
-`README.md`, `docs/` and `examples/` are written here and have no other source.
+The list itself lives in `scripts/mirror.json`; `scripts/sync.sh` and the reminder hook both read it, so a new mirrored path goes there and in this table.
+
+`README.md`, `docs/`, `examples/` and `scripts/` are written here and have no other source.
 
 ## Syncing a change
 
-1. Copy the changed source files over their copies here.
-2. Replace personal details with placeholders:
-   - the owner's legal name (full, or the first name alone) → `{{OWNER_NAME}}`
-   - the email address → `{{OWNER_EMAIL}}`
-   - the governing-law country (`the Republic of Serbia`, `Serbia`) → `{{COUNTRY}}`
-   - the workers.dev account subdomain → `{{WORKERS_SUBDOMAIN}}`
-   - in `skills/hardening-new-repos/SKILL.md`, keep the generic "Default owner" line already in the copy (the source has a personal spelling note there)
-3. Leak check. This must print nothing:
-   `grep -rnE "milos300399|@gmail\.com|Serbia|Miloš|Milosh\b" global skills starters`
-4. When a rule was added or changed, update `docs/why-these-rules.md`. When a file was added, update the table in `README.md`.
-5. Commit as `docs: sync <what> from ~/.claude`. Push only when asked.
+1. `bash scripts/sync.sh` copies every source above, replaces personal details with placeholders (`{{OWNER_NAME}}`, `{{OWNER_EMAIL}}`, `{{COUNTRY}}`, `{{WORKERS_SUBDOMAIN}}`, `{{HOME}}`) and fails if anything personal is left. `--check` only reports whether the copies are out of date.
+2. Read the diff. A new kind of personal detail needs a new substitution and leak pattern in the script, not a hand edit of the copy.
+3. When a rule was added or changed, update `docs/why-these-rules.md`. When a file was added, update the table in `README.md`.
+4. Commit as `docs: sync <what> from ~/.claude`. Push only when asked.
 
-Never copy anything else from `~/.claude` (`settings.json`, credentials, plugins, `projects/`, memory, sessions).
+Never copy anything else from `~/.claude` (credentials, plugins, `projects/`, memory, sessions, or any other `settings.json` key).
 
 ## Style
 

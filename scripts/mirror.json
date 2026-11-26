@@ -1,0 +1,10 @@
+[
+  { "src": "~/.claude/CLAUDE.md", "dst": "global/CLAUDE.md" },
+  { "src": "~/.claude/settings.json", "dst": "global/settings.json", "keys": ["permissions", "hooks"] },
+  { "src": "~/.claude/hooks", "dst": "global/hooks" },
+  { "src": "~/.githooks", "dst": "global/githooks" },
+  { "src": "~/.config/git/ignore", "dst": "global/gitignore" },
+  { "src": "~/.claude/skills", "dst": "skills" },
+  { "src": "../_showcase-starter/STARTER.md", "dst": "starters/showcase-starter/STARTER.md" },
+  { "src": "../_showcase-starter/CLAUDE.md", "dst": "starters/showcase-starter/CLAUDE.md" }
+]

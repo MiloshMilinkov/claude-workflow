@@ -1,0 +1,20 @@
+#!/bin/sh
+# Global pre-commit hook (core.hooksPath): block commits that add secrets,
+# then run the repo's own pre-commit hook if it has one.
+GL=$(command -v gitleaks 2>/dev/null || true)
+if [ -z "$GL" ] && [ -n "$LOCALAPPDATA" ]; then
+  # winget puts gitleaks on PATH only for shells started after install
+  for c in "$LOCALAPPDATA"/Microsoft/WinGet/Links/gitleaks.exe "$LOCALAPPDATA"/Microsoft/WinGet/Packages/Gitleaks.Gitleaks_*/gitleaks.exe; do
+    [ -x "$c" ] && GL="$c" && break
+  done
+fi
+if [ -n "$GL" ]; then
+  if ! "$GL" git --pre-commit --staged --redact --no-banner --log-level warn; then
+    echo "pre-commit: gitleaks found a possible secret in the staged changes." >&2
+    echo "Remove it, or mark a real false positive with a 'gitleaks:allow' comment on that line." >&2
+    exit 1
+  fi
+else
+  echo "pre-commit: gitleaks is not installed, secret check skipped." >&2
+fi
+. "$(dirname "$0")/_chain"

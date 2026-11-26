@@ -44,8 +44,26 @@ Each section of [`global/CLAUDE.md`](../global/CLAUDE.md) and the reason it's th
 
 **Why:** AI-written code is quick to produce and easy to accept without reading. A second pass that only looks for bugs catches what the first pass talked itself into. The exceptions exist because on a static site the multi-agent review costs about as much as building the whole site, and it mostly finds cleanups there.
 
+## Work efficiently
+
+**Rule:** Search before reading, read only the lines needed, batch tool calls, script deterministic multi-step work, give subagents a cheaper model, and keep replies short.
+
+**Why:** Tokens are time and money. A script or skill that does a repeated job the same way every time is cheaper and more reliable than redoing it by hand in each session.
+
+## Guardrails that don't rely on memory
+
+**Rule:** `settings.json` denies reading secret files and blocks repo deletion, visibility changes, force-push and skipped hooks. A global git hook runs gitleaks on every commit, and a global gitignore covers secret files.
+
+**Why:** A rule written in `CLAUDE.md` holds only while the model remembers it. A deny rule or a hook holds every time, for me as well as for the agent.
+
+## CI from shared workflows
+
+**Rule:** Every repo with a build, typecheck or test script calls the shared workflows in [`MiloshMilinkov/.github`](https://github.com/MiloshMilinkov/.github). Worker projects can deploy from CI, only after the checks pass. Projects with a backend, auth or a database must have tests.
+
+**Why:** Tests that only run on my machine, when someone remembers, don't protect anything. One shared set of workflows means a fix in one place reaches every repo.
+
 ## Keep this repo in sync
 
-**Rule:** When my global instructions, my skills or the starter change, update the copies here in the same session, with personal details replaced by placeholders.
+**Rule:** When my global instructions, my skills or the starter change, update the copies here in the same session, with personal details replaced by placeholders. `scripts/sync.sh` does the copying and the leak check, and a hook reminds Claude to run it.
 
 **Why:** A copy that has drifted from the real setup is worse than none.

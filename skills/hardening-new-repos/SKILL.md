@@ -20,8 +20,7 @@ Track each step as a task. Adapt every file to the actual repo: real project nam
 ### 1. Secrets check (before anything is pushed or made public)
 
 - `.gitignore` covers: `.env*` (except `.env.example`), `.dev.vars`, `*.pem`, `*.key`, `*.p12`, `credentials*.json`, `service-account*.json`, `node_modules/`, `dist/`, `.wrangler/`, `__pycache__/`, `.venv/`.
-- Search the working tree **and full history** for secrets:
-  `git log -p --all | grep -inE "api[_-]?key|secret|token|password|private key|sk_live|ghp_|AKIA"` (read every hit; examples with dummy values are fine).
+- Scan the full history and the working tree with gitleaks: `gitleaks git . --redact --no-banner` and `gitleaks dir . --redact --no-banner`. Read every hit; dummy example values are fine. (The global pre-commit hook already blocks new secrets; this catches old ones.)
 - Secret-bearing config needs a committed example with dummy values (`.env.example`, `.dev.vars.example`) and the real one gitignored.
 - A real secret found in history: **stop**, tell the user, have them rotate it. Rewriting history is their call, not yours.
 
@@ -45,7 +44,9 @@ Fill the templates in this folder (replace every `{{…}}`; delete optional clau
   - Others: the stack's equivalent "not licensed / do not publish" field.
 - Edit JSON/TOML with the Edit tool, not an interactive script (scripts that prompt for input hang).
 
-### 4. Commit
+### 4. CI and commit
+
+If the repo has a build, typecheck or test script, add `.github/workflows/ci.yml` calling the shared workflows in `MiloshMilinkov/.github` (copy the caller from its README), plus a CI badge under the README title.
 
 One commit: `chore: add proprietary license, security policy and repo hardening`. Push only if the user asked to push or the session is already pushing this repo.
 

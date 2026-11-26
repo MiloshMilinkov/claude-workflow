@@ -1,0 +1,19 @@
+# Global gitignore (git reads ~/.config/git/ignore by default).
+# Safety net for secrets and local-only files in every repo.
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials*.json
+service-account*.json
+CLAUDE.local.md
+.claude/settings.local.json
+Thumbs.db
+desktop.ini
+.DS_Store

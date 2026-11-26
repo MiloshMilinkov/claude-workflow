@@ -13,19 +13,23 @@ I build with AI coding agents, and I stay the engineer responsible for every cha
 2. **Plan.** A step-by-step plan that I review. Each step is small enough to check on its own.
 3. **Build.** One step at a time, with tests first for business logic. Showcase sites and small edits skip the ceremony.
 4. **Review before commit.** A non-trivial change gets a `simplify` pass, then an AI `code-review` (`medium` effort for auth, payments, data handling and security). The confirmed findings get fixed and the tests run again.
-5. **Verify.** Code needs passing tests and type checks. UI also needs no console errors and no horizontal scroll, checked in the browser at desktop width and at 375 px mobile.
+5. **Verify.** Code needs passing tests and type checks. UI also needs no console errors and no horizontal scroll, checked in the browser at desktop width and at 375 px mobile. CI runs the same checks on every push, from [shared workflows](https://github.com/MiloshMilinkov/.github).
 6. **Record.** Specs, plans and review notes are committed in `docs/`. Anything the next session needs to know goes into the project's `CLAUDE.md`.
-7. **Ship safely.** Before a repo goes public: a secrets check of its full history, a view-only license, and GitHub protections (secret scanning, push protection, a ruleset on `main`).
+7. **Ship safely.** gitleaks blocks secrets on every commit. Before a repo goes public: a gitleaks scan of its full history, a view-only license, and GitHub protections (secret scanning, push protection, a ruleset on `main`).
 
 ## What's in here
 
 | Path | What it is |
 |---|---|
 | [`global/CLAUDE.md`](global/CLAUDE.md) | My global instructions, loaded into every Claude Code session on my machine |
+| [`global/settings.json`](global/settings.json) | The guardrails: commands Claude may run without asking, and what it may never do (read secret files, delete repos, change visibility, force-push, skip hooks) |
+| [`global/githooks/`](global/githooks/), [`global/gitignore`](global/gitignore) | A global git pre-commit hook that runs gitleaks in every repo, and a global gitignore for secrets |
+| [`global/hooks/`](global/hooks/) | A Claude Code hook that reminds Claude to sync this repo when a mirrored file changes |
 | [`docs/why-these-rules.md`](docs/why-these-rules.md) | The reason behind each rule |
 | [`skills/hardening-new-repos/`](skills/hardening-new-repos/) | A skill I wrote: secrets check, proprietary license, security policy and GitHub protections for a new repo, in one pass |
 | [`starters/showcase-starter/`](starters/showcase-starter/) | The checklist and `CLAUDE.md` template every local-business showcase site starts from |
 | [`examples/`](examples/) | Two public projects, from plan to commit |
+| [`scripts/sync.sh`](scripts/sync.sh), [`mirror.json`](scripts/mirror.json) | Copies my real setup here (the files listed in `mirror.json`), swaps personal details for placeholders and fails if any are left |
 
 Personal details in the copied files are replaced with placeholders such as `{{OWNER_NAME}}` and `{{OWNER_EMAIL}}`.
 
@@ -47,6 +51,7 @@ Each repo has a `CLAUDE.md` with its exact commands, folder layout and hard rule
 - [Claude Code](https://claude.com/claude-code), mostly in the desktop app
 - The [superpowers](https://github.com/obra/superpowers) plugin, for the spec, plan, execute and review process skills
 - Claude Code's built-in `simplify` and `code-review` skills
+- [gitleaks](https://github.com/gitleaks/gitleaks) and GitHub Actions, with [shared workflows](https://github.com/MiloshMilinkov/.github)
 - OpenAI Codex, for ProjectAnvil
 
 ## License
