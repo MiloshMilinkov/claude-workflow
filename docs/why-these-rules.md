@@ -40,9 +40,17 @@ Each section of [`global/CLAUDE.md`](../global/CLAUDE.md) and the reason it's th
 
 ## Review before commit
 
-**Rule:** Run `simplify`, then `code-review` at low effort (medium for auth, payments, data handling and security), fix the confirmed findings and re-run the tests. Docs, config and one-line changes skip it. Static showcase sites get `code-review` only.
+**Rule:** Run `code-review` at low effort (medium for auth, payments, data handling and security), fix the confirmed findings and re-run the tests. Docs, config and one-line changes skip it. `simplify` runs first only for changes of about 300 lines or more in a real app.
 
-**Why:** AI-written code is quick to produce and easy to accept without reading. A second pass that only looks for bugs catches what the first pass talked itself into. The exceptions exist because on a static site the multi-agent review costs about as much as building the whole site, and it mostly finds cleanups there.
+**Why:** AI-written code is quick to produce and easy to accept without reading. A second pass that only looks for bugs catches what the first pass talked itself into.
+
+`simplify` used to run on every change. On the [guardrails change](https://github.com/MiloshMilinkov/claude-workflow/commit/140ce87) it started 4 agents at about 63k tokens each (about 258k in total, mostly each agent's start-up cost) for 5 small cleanups. `code-review` at medium ran without extra agents and found all 8 real bugs. Below a few hundred lines, the bug review is the part worth paying for.
+
+## Measure before grading
+
+**Rule:** [`scripts/audit.sh`](../scripts/audit.sh) checks every project against these rules: `CLAUDE.md` present and short, a license, CI when there's something to test, "How it was built" in public READMEs, and the review trail. It reads each repo's default branch on origin.
+
+**Why:** Checking a dozen repos by hand takes an agent about 15 tool calls each time, and it once read a stale feature branch instead of `main`. A script gives the same answer every time, for one command.
 
 ## Work efficiently
 

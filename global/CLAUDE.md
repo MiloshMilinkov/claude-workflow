@@ -23,6 +23,7 @@ My public repos show how I build with AI, so the process has to be readable in t
 - `D:\Projects\claude-workflow` is the public, sanitized copy of this file, my personal skills in `~/.claude/skills/` and `_showcase-starter`'s `STARTER.md` and `CLAUDE.md`.
 - Also mirrored: the permissions and hooks in `~/.claude/settings.json`, `~/.claude/hooks/`, `~/.githooks/` and `~/.config/git/ignore`.
 - When you change any of those, run `bash scripts/sync.sh` in claude-workflow in the same session (a hook reminds you). It copies, swaps personal details for placeholders and fails on a leak. Check the diff, commit, and push only when I ask.
+- To check every project against these rules (CLAUDE.md, license, CI, "How it was built", review trail), run `bash scripts/audit.sh` in claude-workflow instead of inspecting repos one by one.
 
 ## Work efficiently (fewest tokens for the same result)
 
@@ -62,5 +63,5 @@ My public repos show how I build with AI, so the process has to be readable in t
 
 ## Review before commit
 
-- Before committing a non-trivial code change (more than a few lines, or any logic change), run the built-in `simplify` skill on the change, then the built-in `code-review` skill at `low` effort (use `medium` for auth, payments, data handling or security-sensitive code). Fix the confirmed findings, re-run the tests, then commit. Skip this for docs-only, config-only or one-line changes.
-- Exception for static showcase sites (plain HTML/CSS/JS with no backend, logins, payments or stored user data, like the `*Showcase` projects and `LovelyBakery` in `D:\Projects`): skip `simplify` and run only `code-review` at `low` effort. Its multiple reviewer agents cost about as much as building the site and mostly find cleanups, not bugs.
+- Before committing a non-trivial code change (more than a few lines, or any logic change), run the built-in `code-review` skill at `low` effort (use `medium` for auth, payments, data handling or security-sensitive code). Fix the confirmed findings, re-run the tests, then commit. Skip this for docs-only, config-only or one-line changes.
+- Run the built-in `simplify` skill before `code-review` only for a change of about 300 lines or more in a real app (backend, business logic, tests), never on static showcase sites. It starts 4 agents at about 60k tokens each, and on smaller changes it mostly finds cosmetic cleanups.
