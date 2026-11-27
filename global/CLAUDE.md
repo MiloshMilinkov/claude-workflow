@@ -42,6 +42,7 @@ My public repos show how I build with AI, so the process has to be readable in t
 ## CI and tests
 
 - Every repo with a build, typecheck or test script gets CI that calls the shared workflows in `MiloshMilinkov/.github` (copy a caller from its README). Add it when creating or hardening a repo.
+- Client repos (advokat-vladic, ArizonaLiftsWebSite) require `ci / Check` and `ci / Secret scan (gitleaks)` on `main`, so a direct push to `main` is rejected: work on a branch and open a PR. Repos with CI get Dependabot security-fix PRs; merge them once CI passes.
 - A project with a backend, admin area, auth or a database must have `test` and `typecheck` scripts. If they're missing, say so and add them before building new features there.
 - Cloudflare Worker projects deploy from CI once the repo has the `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` secrets and the variable `DEPLOY_FROM_CI=true`. Until then, deploy with `npm run deploy`.
 

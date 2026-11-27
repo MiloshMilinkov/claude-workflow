@@ -15,8 +15,9 @@ gh api -X PATCH repos/OWNER/REPO --input - <<'EOF'
 {"security_and_analysis":{"secret_scanning":{"status":"enabled"},"secret_scanning_push_protection":{"status":"enabled"}}}
 EOF
 
-# 3. Dependabot alerts
+# 3. Dependabot alerts, plus security-fix PRs once the repo has CI to check them
 gh api -X PUT repos/OWNER/REPO/vulnerability-alerts
+gh api -X PUT repos/OWNER/REPO/automated-security-fixes
 
 # 4. Ruleset: protect the default branch from force-push and deletion
 gh api -X POST repos/OWNER/REPO/rulesets --input - <<'EOF'
@@ -28,6 +29,12 @@ gh api -X POST repos/OWNER/REPO/rulesets --input - <<'EOF'
   "rules": [ { "type": "deletion" }, { "type": "non_fast_forward" } ]
 }
 EOF
+# Client repos with CI: also require the checks (work then goes through PRs).
+# Add this to "rules" (15368 = GitHub Actions); use "ci / Build and test" for .NET:
+#   { "type": "required_status_checks", "parameters": {
+#       "strict_required_status_checks_policy": false, "do_not_enforce_on_create": false,
+#       "required_status_checks": [ { "context": "ci / Check", "integration_id": 15368 },
+#                                   { "context": "ci / Secret scan (gitleaks)", "integration_id": 15368 } ] } }
 
 # 5. Turn off unused tabs
 gh repo edit OWNER/REPO --enable-wiki=false --enable-projects=false
@@ -39,6 +46,7 @@ Read back:
 gh api repos/OWNER/REPO --jq '{visibility, has_wiki, has_projects, security_and_analysis}'
 gh api repos/OWNER/REPO/private-vulnerability-reporting
 gh api repos/OWNER/REPO/vulnerability-alerts -i   # 204 = on, 404 = off
+gh api repos/OWNER/REPO/automated-security-fixes   # {"enabled": true, ...}
 gh api repos/OWNER/REPO/rulesets --jq '.[] | {name, enforcement}'
 ```
 

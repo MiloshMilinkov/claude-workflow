@@ -30,6 +30,7 @@ I build with AI coding agents, and I stay the engineer responsible for every cha
 | [`starters/showcase-starter/`](starters/showcase-starter/) | The checklist and `CLAUDE.md` template every local-business showcase site starts from |
 | [`examples/`](examples/) | Two public projects, from plan to commit |
 | [`scripts/sync.sh`](scripts/sync.sh), [`mirror.json`](scripts/mirror.json) | Copies my real setup here (the files listed in `mirror.json`), swaps personal details for placeholders and fails if any are left |
+| [`scripts/bootstrap.sh`](scripts/bootstrap.sh) | The reverse: rebuilds the whole setup on a new machine (files, settings guardrails, git hooks, gitleaks), backing up anything it replaces |
 
 Personal details in the copied files are replaced with placeholders such as `{{OWNER_NAME}}` and `{{OWNER_EMAIL}}`.
 

@@ -58,8 +58,8 @@ Full commands and browser fallbacks: `github-settings.md`. Turn on:
 
 1. Private vulnerability reporting (SECURITY.md links to it)
 2. Secret scanning + push protection
-3. Dependabot alerts (alerts only, no auto PRs unless asked)
-4. Ruleset "Protect main" on the default branch: block force-push and deletion
+3. Dependabot alerts, plus Dependabot security updates (fix PRs) once the repo has CI
+4. Ruleset "Protect main" on the default branch: block force-push and deletion. For client repos with CI, also require the CI checks
 5. Wiki and Projects off (leave Issues on unless told otherwise)
 
 Private repos on a free plan can't use some of these (rulesets, secret scanning). Note which ones were skipped and apply them when the repo goes public.

@@ -29,6 +29,10 @@ The list itself lives in `scripts/mirror.json`; `scripts/sync.sh` and the remind
 
 Never copy anything else from `~/.claude` (credentials, plugins, `projects/`, memory, sessions, or any other `settings.json` key).
 
+## New machine
+
+`bash scripts/bootstrap.sh --dry-run`, then without the flag. It fills the placeholders from `scripts/sync.local.json`, merges only `permissions` and `hooks` into an existing `settings.json`, keeps a `.bak` of every file it replaces, sets `core.hooksPath` and installs gitleaks. Never run it on the main machine: the public copy is generic in a few lines, so it would overwrite those.
+
 ## Style
 
 Plain, short sentences in the first person, the same voice as the README. Links to other repos are full GitHub URLs on `main`. Never invent history: every claim in `examples/` must link to a real file or commit.
