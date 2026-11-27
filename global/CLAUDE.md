@@ -34,6 +34,12 @@ My public repos show how I build with AI, so the process has to be readable in t
 - If the same safe, read-only command keeps asking for permission, suggest adding it to the allowlist, or run `fewer-permission-prompts`.
 - When the work switches to something unrelated, suggest a fresh session or `/clear`.
 
+## Model and effort
+
+- Real work runs on Opus at `xhigh` effort: features in real apps (backend, business logic, tests), security or safety-critical code (auth, payments, data handling, guardrails, DiskSweep), and debugging after a first fix failed.
+- Everything else runs on Sonnet at default effort: showcase sites, docs, config, deploys, small edits, and audits (`scripts/audit.sh`).
+- I set the session's model and effort in the app. If they don't fit the work, say so in one line at the start. Sessions you start follow the same split; subagents follow "Work efficiently" above. Never use `max` effort or an ultra review unless I ask.
+
 ## Security guardrails (enforced on this machine)
 
 - `~/.claude/settings.json` denies reading secret files (`.env`, `.dev.vars`, keys) and blocks repo deletion, visibility changes, force-push and `--no-verify`. Its PreToolUse hook `~/.claude/hooks/guardrails.js` also blocks shell commands that read secret files, skip git hooks (`git commit -n` too), change `core.hooksPath` or force-push, and asks me before any change to Claude settings or hooks, git hooks or git config. Don't work around these; ask me.

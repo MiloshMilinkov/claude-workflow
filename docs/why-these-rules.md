@@ -46,6 +46,12 @@ Each section of [`global/CLAUDE.md`](../global/CLAUDE.md) and the reason it's th
 
 `simplify` used to run on every change. On the [guardrails change](https://github.com/MiloshMilinkov/claude-workflow/commit/140ce87) it started 4 agents at about 63k tokens each (about 258k in total, mostly each agent's start-up cost) for 5 small cleanups. `code-review` at medium ran without extra agents and found all 8 real bugs. Below a few hundred lines, the bug review is the part worth paying for.
 
+## Model and effort by kind of work
+
+**Rule:** Real work (features in real apps, security or safety-critical code, debugging after a failed fix) runs on Opus at `xhigh` effort. Everything else (showcase sites, docs, config, deploys, small edits, audits) runs on Sonnet at default effort. If a session's model doesn't fit its work, Claude says so at the start.
+
+**Why:** One session that graded my setup, fixed the guardrails and then updated nine repos ran entirely on Opus and used 44% of a Pro plan's 5-hour limit. Only the guardrails hook and its review needed Opus. The rest was READMEs, `CLAUDE.md` trims, pushes and a merge, which Sonnet does as well for far less. Real work gets the strongest model and the most thinking, because a missed bug there costs more than the tokens.
+
 ## Measure before grading
 
 **Rule:** [`scripts/audit.sh`](../scripts/audit.sh) checks every project against these rules: `CLAUDE.md` present and short, a license, CI when there's something to test, "How it was built" in public READMEs, and the review trail. It reads each repo's default branch on origin.
