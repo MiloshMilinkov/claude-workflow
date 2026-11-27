@@ -22,7 +22,7 @@ The list itself lives in `scripts/mirror.json`; `scripts/sync.sh` and the remind
 
 ## Tests
 
-`node --test tests/*.test.js` tests the guardrails hook. The tests load the copy in `global/hooks/`, so after changing `~/.claude/hooks/guardrails.js`, run `sync.sh` first. That hook is live in every session: a Bash command that merely contains text like `cat .env` is blocked, so put test inputs in files, not in the command.
+`npm test` (`node --test tests/*.test.js`, no dependencies) tests the guardrails hook; CI runs it on every push through the shared `node-ci.yml`. The tests load the copy in `global/hooks/`, so after changing `~/.claude/hooks/guardrails.js`, run `sync.sh` first. That hook is live in every session: a Bash command that merely contains text like `cat .env` is blocked, so put test inputs in files, not in the command.
 
 ## Syncing a change
 

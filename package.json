@@ -1,0 +1,9 @@
+{
+  "name": "claude-workflow",
+  "private": true,
+  "license": "UNLICENSED",
+  "description": "How I build software with AI coding agents. View only, not open source.",
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  }
+}
