@@ -1,6 +1,6 @@
 # claude-workflow
 
-Public, sanitized copy of how I work with Claude Code: my global instructions, my personal skills and the showcase starter. Docs only, with no build, tests or deploy. Proprietary and view only (see `LICENSE`).
+Public, sanitized copy of how I work with Claude Code: my global instructions, my personal skills and the showcase starter. Docs and scripts, with no build or deploy. Proprietary and view only (see `LICENSE`).
 
 - Repo: https://github.com/MiloshMilinkov/claude-workflow (public, view-only licence)
 
@@ -18,11 +18,15 @@ Public, sanitized copy of how I work with Claude Code: my global instructions, m
 
 The list itself lives in `scripts/mirror.json`; `scripts/sync.sh` and the reminder hook both read it, so a new mirrored path goes there and in this table.
 
-`README.md`, `docs/`, `examples/` and `scripts/` are written here and have no other source.
+`README.md`, `docs/`, `examples/`, `scripts/` and `tests/` are written here and have no other source.
+
+## Tests
+
+`node --test tests/*.test.js` tests the guardrails hook. The tests load the copy in `global/hooks/`, so after changing `~/.claude/hooks/guardrails.js`, run `sync.sh` first. That hook is live in every session: a Bash command that merely contains text like `cat .env` is blocked, so put test inputs in files, not in the command.
 
 ## Syncing a change
 
-1. `bash scripts/sync.sh` copies every source above, replaces personal details with placeholders (`{{OWNER_NAME}}`, `{{OWNER_EMAIL}}`, `{{COUNTRY}}`, `{{WORKERS_SUBDOMAIN}}`, `{{HOME}}`) and fails if anything personal is left. `--check` only reports whether the copies are out of date.
+1. `bash scripts/sync.sh` copies every source above, replaces personal details with placeholders (`{{OWNER_NAME}}`, `{{OWNER_EMAIL}}`, `{{COUNTRY}}`, `{{WORKERS_SUBDOMAIN}}`, `{{HOME}}`, `{{WORKFLOW_REPO}}` for this repo's own path) and fails if anything personal is left. `--check` only reports whether the copies are out of date.
 2. Read the diff. A new kind of personal detail needs a new substitution and leak pattern in the script, not a hand edit of the copy.
 3. When a rule was added or changed, update `docs/why-these-rules.md`. When a file was added, update the table in `README.md`.
 4. Commit as `docs: sync <what> from ~/.claude`. Push only when asked.

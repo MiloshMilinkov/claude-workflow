@@ -32,6 +32,8 @@ LINE_SUBS = [
     (re.compile(r"(?m)^\| Name written as .*$"),
      "| Name spelled like the git username | Use {{OWNER_NAME}} exactly in every notice |"),
 ]
+# This repo's own path, in any letter case (d:/ vs D:/). Replaced before {{HOME}}: it may live under home.
+REPO_PATH = re.compile(re.escape(str(repo).replace("\\", "/")), re.I)
 LITERAL_SUBS = [  # longest first
     (str(home).replace("\\", "/"), "{{HOME}}"),
     (str(home), "{{HOME}}"),
@@ -50,6 +52,7 @@ def render(src, keys):
     if keys:
         data = json.loads(text)
         text = json.dumps({k: data[k] for k in keys if k in data}, indent=2, ensure_ascii=False) + "\n"
+    text = REPO_PATH.sub("{{WORKFLOW_REPO}}", text)
     for pat, rep in LINE_SUBS:
         text = pat.sub(rep, text)
     for old, new in LITERAL_SUBS:

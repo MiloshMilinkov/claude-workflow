@@ -52,9 +52,13 @@ Each section of [`global/CLAUDE.md`](../global/CLAUDE.md) and the reason it's th
 
 ## Guardrails that don't rely on memory
 
-**Rule:** `settings.json` denies reading secret files and blocks repo deletion, visibility changes, force-push and skipped hooks. A global git hook runs gitleaks on every commit, and a global gitignore covers secret files.
+**Rule:** `settings.json` denies reading secret files and blocks repo deletion, visibility changes, force-push and skipped hooks. A [guardrails hook](../global/hooks/guardrails.js) checks every shell command and file edit for what deny rules can't catch. A global git hook runs gitleaks on every commit, and fails the commit if gitleaks is missing. A global gitignore covers secret files.
 
 **Why:** A rule written in `CLAUDE.md` holds only while the model remembers it. A deny rule or a hook holds every time, for me as well as for the agent.
+
+Deny rules match a command by its text, so `cat .env`, `git commit -n`, a repo-level `core.hooksPath` and `git push origin +main` all got past them. The hook reads the whole command instead. The deny rules stay as the first layer, because they still hold if the hook itself fails. The hook blocks those commands, and it asks me before any change to the files that hold the guardrails, so turning one off always takes my click. It's pattern matching, not a sandbox: it stops the usual ways, not every way. [Its tests](../tests/guardrails.test.js) list what it blocks and what it lets through.
+
+A secret check that quietly skips itself when the scanner is missing gives false confidence, so the commit fails instead. I can still skip it once with `--no-verify`; the agent can't.
 
 ## CI from shared workflows
 

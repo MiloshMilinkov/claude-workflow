@@ -24,7 +24,8 @@ I build with AI coding agents, and I stay the engineer responsible for every cha
 | [`global/CLAUDE.md`](global/CLAUDE.md) | My global instructions, loaded into every Claude Code session on my machine |
 | [`global/settings.json`](global/settings.json) | The guardrails: commands Claude may run without asking, and what it may never do (read secret files, delete repos, change visibility, force-push, skip hooks) |
 | [`global/githooks/`](global/githooks/), [`global/gitignore`](global/gitignore) | A global git pre-commit hook that runs gitleaks in every repo, and a global gitignore for secrets |
-| [`global/hooks/`](global/hooks/) | A Claude Code hook that reminds Claude to sync this repo when a mirrored file changes |
+| [`global/hooks/`](global/hooks/) | Two Claude Code hooks: [`guardrails.js`](global/hooks/guardrails.js) blocks shell commands that read secret files, skip git hooks or force-push, and asks me before a guardrail file changes; `sync-reminder.js` reminds Claude to sync this repo when a mirrored file changes |
+| [`tests/`](tests/) | Tests for the guardrails hook: `node --test tests/*.test.js` |
 | [`docs/why-these-rules.md`](docs/why-these-rules.md) | The reason behind each rule |
 | [`skills/hardening-new-repos/`](skills/hardening-new-repos/) | A skill I wrote: secrets check, proprietary license, security policy and GitHub protections for a new repo, in one pass |
 | [`starters/showcase-starter/`](starters/showcase-starter/) | The checklist and `CLAUDE.md` template every local-business showcase site starts from |

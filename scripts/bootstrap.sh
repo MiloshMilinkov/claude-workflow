@@ -24,7 +24,8 @@ cfg = repo / "scripts/sync.local.json"
 if not cfg.exists():
     sys.exit("missing scripts/sync.local.json (see the comment in scripts/sync.sh)")
 me = json.loads(cfg.read_text(encoding="utf-8"))
-fill = {"{{HOME}}": str(home).replace("\\", "/"), "{{OWNER_EMAIL}}": me["email"],
+fill = {"{{WORKFLOW_REPO}}": str(repo).replace("\\", "/"),
+        "{{HOME}}": str(home).replace("\\", "/"), "{{OWNER_EMAIL}}": me["email"],
         "{{OWNER_NAME}}": me["name"], "{{COUNTRY}}": me["country"],
         "{{WORKERS_SUBDOMAIN}}": me["workers_subdomain"]}
 

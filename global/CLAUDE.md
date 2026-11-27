@@ -35,8 +35,8 @@ My public repos show how I build with AI, so the process has to be readable in t
 
 ## Security guardrails (enforced on this machine)
 
-- `~/.claude/settings.json` denies reading secret files (`.env`, `.dev.vars`, keys) and blocks repo deletion, visibility changes, force-push and `--no-verify`. Don't work around these; ask me.
-- A global git pre-commit hook (`~/.githooks`, set with `core.hooksPath`) runs gitleaks on every commit and then the repo's own hook. If it blocks, remove the secret; mark only a confirmed false positive with `gitleaks:allow`.
+- `~/.claude/settings.json` denies reading secret files (`.env`, `.dev.vars`, keys) and blocks repo deletion, visibility changes, force-push and `--no-verify`. Its PreToolUse hook `~/.claude/hooks/guardrails.js` also blocks shell commands that read secret files, skip git hooks (`git commit -n` too), change `core.hooksPath` or force-push, and asks me before any change to Claude settings or hooks, git hooks or git config. Don't work around these; ask me.
+- A global git pre-commit hook (`~/.githooks`, set with `core.hooksPath`) runs gitleaks on every commit and then the repo's own hook. Without gitleaks installed, the commit fails. If it blocks, remove the secret; mark only a confirmed false positive with `gitleaks:allow`.
 - `~/.config/git/ignore` is a global gitignore for secrets and local-only files. Still put each project's own entries in its `.gitignore`.
 
 ## CI and tests

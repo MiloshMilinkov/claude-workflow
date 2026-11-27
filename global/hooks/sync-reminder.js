@@ -4,7 +4,7 @@
 const fs = require('fs');
 const { posix } = require('path');
 
-const REPO = 'D:/Projects/claude-workflow';
+const REPO = '{{WORKFLOW_REPO}}';
 const norm = (p) => p.replace(/\\/g, '/').toLowerCase();
 const home = norm(process.env.USERPROFILE || process.env.HOME || '');
 
